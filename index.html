@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1f1c2c,#928dab);
+  color:#fff;
+  height:100vh;
+}
+
+/* HEADER */
+.game{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:5rem;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(8px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:2rem;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#ffd700;
+  z-index:10;
+}
+
+/* MAIN GRID */
+.container{
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1fr;
+  align-items:center;
+  height:100vh;
+  padding-top:6rem;
+}
+
+/* LEFT & RIGHT */
+.side{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+}
+
+.img-box{
+  width:250px;
+  aspect-ratio: 1/1;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ffd700,#ff8c00);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.img-box img{
+  width:90px;
+  filter: drop-shadow(0 20px 10px rgba(2, 2, 2, 0.973));
+}
+
+.score-board{
+  font-size:2rem;
+  font-weight:700;
+  color:#00ffff;
+}
+
+/* MID */
+.mid-container{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+  padding:1.5rem;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+  align-items:center;
+}
+/* CHOICES CONTAINER */
+.choices-div{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+}
+
+/* BOT & USER COLUMNS */
+.bot-choices,
+.user-choices{
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+  align-items:center;
+}
+
+/* Optional labels */
+.label{
+  font-weight:600;
+  letter-spacing:1px;
+  color:#ffd700;
+}
+
+
+.choice,
+.com-choice{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:rgba(255,255,255,.2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 6px 15px rgba(0,0,0,.5);
+}
+
+.choice img,
+.com-choice img{
+  width:45px;
+}
+
+/* HOVER & ACTIVE */
+.choice:hover{
+  transform:scale(1.1);
+  background:linear-gradient(135deg,#ffd700,#ff8c00);
+}
+
+.choice.on,
+.com-choice.on{
+  transform:scale(1.15);
+  background:linear-gradient(135deg,#ffea00,#ff5f00);
+  box-shadow:0 0 12px #fff;
+}
+
+/* BUTTON */
+.btn{
+  padding:.6rem 2rem;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(45deg,#ffd700,#ff8c00);
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* ============================= */
+/* 📱 PREMIUM MOBILE GAME UI */
+/* ============================= */
+@media (max-width: 768px) {
+
+  body {
+    height: auto;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .game {
+    height: 3.8rem;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  
+    padding: 4.5rem 1rem 1.5rem;
+    gap: 1.5rem;
+  }
+
+  /* PLAYER CARDS (BOT & YOU) */
+  .side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    border-radius: 18px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  .img-box {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+  }
+
+  .img-box p {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .img-box img {
+    width: 42px;
+  }
+
+  .score-board {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00ffff;
+  }
+
+  /* GAME ARENA */
+  .mid-container {
+    width: 100%;
+    padding: 1.2rem 1rem 1.4rem;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+  }
+
+  /* CHOICES GRID */
+  .choices-div {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+ 
+  }
+
+  .bot-choices,
+  .user-choices {
+     align-items: center;
+     justify-content: center;
+    flex-direction: row;
+  
+   
+  }
+
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+
+  /* GAME BUTTONS */
+  .choice,
+  .com-choice {
+    width: 64px;
+    height: 64px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+  }
+
+  .choice img,
+  .com-choice img {
+    width: 34px;
+  }
+
+  .choice.on,
+  .com-choice.on {
+    transform: scale(1.2);
+    box-shadow: 0 0 18px #ffd700;
+  }
+
+  /* START BUTTON */
+  .btn {
+    margin-top: 0.8rem;
+    padding: 0.55rem 1.8rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">Rock Paper Scissors</div>
+
+<section class="container">
+
+  <!-- BOT -->
+  <div class="side">
+    <div class="img-box">
+      <p>BOT</p>
+      <img src="img/robot-9580029-7746765.webp">
+    </div>
+    <div class="score-board" id="com-score">0</div>
+  </div>
+
+  <!-- MIDDLE -->
+  <div class="mid-container">
+
+  <div class="choices-div">
+
+    <!-- BOT CHOICES (LEFT) -->
+    <div class="bot-choices">
+      <div class="label">BOT</div>
+      <div class="com-choice" id="com-rock">
+        <img src="img/rock - Copy.png">
+      </div>
+      <div class="com-choice" id="com-paper">
+        <img src="img/OIP.jpg">
+      </div>
+      <div class="com-choice" id="com-scissor">
+        <img src="img/scissors-copy.png">
+      </div>
+    </div>
+
+    <!-- USER CHOICES (RIGHT) -->
+    <div class="user-choices">
+      <div class="label">YOU</div>
+      <div class="choice" id="rock">
+        <img src="img/rock.png">
+      </div>
+      <div class="choice" id="paper">
+        <img src="img/-copy.jpg">
+      </div>
+      <div class="choice" id="scissor">
+        <img src="img/scissors.png">
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="start()">START</button>
+</div>
+
+
+  <!-- USER -->
+  <div class="side">
+    <div class="img-box">
+      <p>YOU</p>
+      <img src="img/nezha.png">
+    </div>
+    <div class="score-board" id="user-score">0</div>
+  </div>
+
+</section>
+
+<script>
+let userScore=0, comScore=0;
+
+const choices=document.querySelectorAll(".choice");
+const userScoreEl=document.getElementById("user-score");
+const comScoreEl=document.getElementById("com-score");
+
+const userOptions={
+  rock:document.getElementById("rock"),
+  paper:document.getElementById("paper"),
+  scissor:document.getElementById("scissor")
+};
+
+const comOptions={
+  rock:document.getElementById("com-rock"),
+  paper:document.getElementById("com-paper"),
+  scissor:document.getElementById("com-scissor")
+};
+
+function clearHighlight(){
+  Object.values(userOptions).forEach(e=>e.classList.remove("on"));
+  Object.values(comOptions).forEach(e=>e.classList.remove("on"));
+}
+
+function getComChoice(){
+  const arr=["rock","paper","scissor"];
+  const pick=arr[Math.floor(Math.random()*3)];  //returns-  rock or paper or scissor
+  comOptions[pick].classList.add("on");
+  return pick;
+}
+
+ function play(user){
+  clearHighlight();
+  userOptions[user].classList.add("on");
+  const com=getComChoice();
+
+  if(user===com) return;
+
+  const win=
+    (user==="rock"&&com==="scissor")||
+    (user==="paper"&&com==="rock")||
+    (user==="scissor"&&com==="paper");
+
+  if(win){
+  userScore++;
+  userScoreEl.innerText = userScore;
+  userOptions[user].classList.add("win");
+} else {
+  comScore++;
+  comScoreEl.innerText = comScore;
+  comOptions[com].classList.add("win");
+}
+
+
+  // ✅ Check if someone reached 5
+  if(userScore === 5 || comScore === 5){
+    // Show final scores first
+    userScoreEl.innerText = userScore;
+    comScoreEl.innerText = comScore;
+
+    // Delay so the final move is visible
+    setTimeout(() => {
+      if(userScore === 5){
+        alert("🎉 YOU WIN!");
+      } else {
+        alert("🤖 BOT WINS!");
+      }
+
+      // Reset scores for next game
+      userScore = 0;
+      comScore = 0;
+      userScoreEl.innerText = userScore;
+      comScoreEl.innerText = comScore;
+      clearHighlight();
+    }, 200); // 200ms delay is enough to show final scores
+  }
+
+}
+
+choices.forEach(c=>{
+  c.addEventListener("click",()=>play(c.id));
+});
+
+function checkWinner(){
+  if(userScore === 5){
+    alert("🎉 YOU WIN!");
+    gameActive = false;
+  }
+  else if(comScore === 5){
+    alert("🤖 BOT WINS!");
+    gameActive = false;
+  }
+}
+
+
+function start(){
+  userScore = 0;
+  comScore = 0;
+
+  userScoreEl.innerText = userScore;
+  comScoreEl.innerText = comScore;
+
+  clearHighlight();
+}
+
+</script>
+
+</body>
+</html>
